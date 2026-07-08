@@ -1,19 +1,24 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>DevDoubt — Your AI Learning Companion for Any Tech Stack</title>
-  <meta name="description" content="Pick your framework. Ask anything. Get expert answers with code examples — instantly. DevDoubt supports Angular, React, Vue, Node.js, Python, .NET and more." />
+  <meta name="description"
+    content="Pick your framework. Ask anything. Get expert answers with code examples — instantly. DevDoubt supports Angular, React, Vue, Node.js, Python, .NET and more." />
   <meta property="og:title" content="DevDoubt — Your AI Learning Companion for Any Tech Stack" />
-  <meta property="og:description" content="Stack-specific AI answers with code examples. 12 frameworks supported. Free to start." />
+  <meta property="og:description"
+    content="Stack-specific AI answers with code examples. 12 frameworks supported. Free to start." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://devdoubt.vercel.app" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="DevDoubt — Your AI Learning Companion for Any Tech Stack" />
-  <meta name="twitter:description" content="Stack-specific AI answers with code examples. 12 frameworks supported. Free to start." />
+  <meta name="twitter:description"
+    content="Stack-specific AI answers with code examples. 12 frameworks supported. Free to start." />
   <!-- Inline SVG favicon: navy rounded square with chat glyph -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231a3c5e'/%3E%3Cpath d='M9 10h14a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1H14l-4 3v-3H9a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1z' fill='white'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231a3c5e'/%3E%3Cpath d='M9 10h14a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1H14l-4 3v-3H9a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1z' fill='white'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
 
   <style>
@@ -30,9 +35,15 @@
       --pill: 24px;
     }
 
-    * { margin: 0; padding: 0; box-sizing: border-box; }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-    html { scroll-behavior: smooth; }
+    html {
+      scroll-behavior: smooth;
+    }
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -42,43 +53,99 @@
       overflow-x: hidden;
     }
 
-    a { text-decoration: none; }
-    ul { list-style: none; }
+    a {
+      text-decoration: none;
+    }
+
+    ul {
+      list-style: none;
+    }
 
     /* ─── Animations ─────────────────────────────────────────── */
     @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(24px); }
-      to   { opacity: 1; transform: translateY(0); }
+      from {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     @keyframes float {
-      0%, 100% { transform: translateY(0); }
-      50%      { transform: translateY(-10px); }
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-10px);
+      }
     }
 
     @keyframes blink {
-      0%, 100% { opacity: 1; }
-      50%      { opacity: 0; }
+
+      0%,
+      100% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: 0;
+      }
     }
 
     @keyframes typing-dot {
-      0%, 60%, 100% { transform: translateY(0); }
-      30%           { transform: translateY(-4px); }
+
+      0%,
+      60%,
+      100% {
+        transform: translateY(0);
+      }
+
+      30% {
+        transform: translateY(-4px);
+      }
     }
 
-    .hero-anim { opacity: 0; animation: fadeUp 0.6s ease forwards; }
-    .d-1 { animation-delay: 0.05s; }
-    .d-2 { animation-delay: 0.18s; }
-    .d-3 { animation-delay: 0.32s; }
-    .d-4 { animation-delay: 0.46s; }
-    .d-5 { animation-delay: 0.60s; }
+    .hero-anim {
+      opacity: 0;
+      animation: fadeUp 0.6s ease forwards;
+    }
+
+    .d-1 {
+      animation-delay: 0.05s;
+    }
+
+    .d-2 {
+      animation-delay: 0.18s;
+    }
+
+    .d-3 {
+      animation-delay: 0.32s;
+    }
+
+    .d-4 {
+      animation-delay: 0.46s;
+    }
+
+    .d-5 {
+      animation-delay: 0.60s;
+    }
 
     .reveal {
       opacity: 0;
       transform: translateY(28px);
       transition: opacity 0.6s ease, transform 0.6s ease;
     }
-    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
 
     /* ─── Navbar ─────────────────────────────────────────────── */
     .navbar {
@@ -94,43 +161,93 @@
       border-bottom: 1px solid var(--border);
     }
 
-    .brand { display: flex; align-items: center; gap: 9px; }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
 
     .brand__logo {
-      width: 30px; height: 30px;
+      width: 30px;
+      height: 30px;
       border-radius: 7px;
       background: var(--primary);
-      display: flex; align-items: center; justify-content: center;
-      color: #fff; font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 16px;
     }
 
-    .brand__name { font-size: 17px; font-weight: 600; color: var(--primary); }
+    .brand__name {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--primary);
+    }
 
-    .navbar__links { display: flex; align-items: center; gap: 26px; }
-    .navbar__links a { font-size: 14px; color: var(--grey); transition: color 0.15s; }
-    .navbar__links a:hover { color: var(--primary); }
+    .navbar__links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+    }
+
+    .navbar__links a {
+      font-size: 14px;
+      color: var(--grey);
+      transition: color 0.15s;
+    }
+
+    .navbar__links a:hover {
+      color: var(--primary);
+    }
 
     .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
       border-radius: var(--pill);
-      font-size: 15px; font-weight: 500;
-      cursor: pointer; border: none;
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+      border: none;
       transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
     }
-    .btn:hover { transform: translateY(-1px); }
-    .btn:active { transform: scale(0.98); }
 
-    .btn--primary { background: var(--primary); color: #fff; padding: 12px 28px; }
-    .btn--primary:hover { background: var(--accent); box-shadow: 0 6px 18px rgba(26, 60, 94, 0.25); }
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn--primary {
+      background: var(--primary);
+      color: #fff;
+      padding: 12px 28px;
+    }
+
+    .btn--primary:hover {
+      background: var(--accent);
+      box-shadow: 0 6px 18px rgba(26, 60, 94, 0.25);
+    }
 
     .btn--ghost {
-      background: #fff; color: var(--primary);
+      background: #fff;
+      color: var(--primary);
       border: 1px solid var(--primary);
       padding: 11px 27px;
     }
-    .btn--ghost:hover { background: var(--accent-light); }
 
-    .btn--nav { padding: 8px 20px; font-size: 13px; }
+    .btn--ghost:hover {
+      background: var(--accent-light);
+    }
+
+    .btn--nav {
+      padding: 8px 20px;
+      font-size: 13px;
+    }
 
     /* ─── Hero ───────────────────────────────────────────────── */
     .hero {
@@ -145,29 +262,49 @@
     }
 
     .hero__badge {
-      display: inline-flex; align-items: center; gap: 6px;
-      background: var(--accent-light); color: var(--primary);
-      font-size: 12.5px; font-weight: 500;
-      padding: 5px 15px; border-radius: 20px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent-light);
+      color: var(--primary);
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 5px 15px;
+      border-radius: 20px;
       margin-bottom: 20px;
     }
 
     .hero h1 {
-      font-size: 44px; font-weight: 650; line-height: 1.18;
-      color: var(--dark); margin-bottom: 16px;
+      font-size: 44px;
+      font-weight: 650;
+      line-height: 1.18;
+      color: var(--dark);
+      margin-bottom: 16px;
       letter-spacing: -0.5px;
     }
 
-    .hero h1 span { color: var(--accent); }
-
-    .hero__sub {
-      font-size: 17px; color: var(--grey);
-      max-width: 460px; margin-bottom: 30px;
+    .hero h1 span {
+      color: var(--accent);
     }
 
-    .hero__ctas { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+    .hero__sub {
+      font-size: 17px;
+      color: var(--grey);
+      max-width: 460px;
+      margin-bottom: 30px;
+    }
 
-    .hero__note { font-size: 12.5px; color: var(--muted); }
+    .hero__ctas {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .hero__note {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
 
     /* ─── Chat preview (animated) ────────────────────────────── */
     .chat-preview {
@@ -180,19 +317,32 @@
     }
 
     .chat-preview__bar {
-      display: flex; align-items: center; gap: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
       padding: 12px 16px;
       background: var(--primary);
     }
 
-    .chat-preview__dot { width: 9px; height: 9px; border-radius: 50%; }
-    .chat-preview__title { color: rgba(255,255,255,0.85); font-size: 12px; margin-left: 8px; }
+    .chat-preview__dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+    }
+
+    .chat-preview__title {
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 12px;
+      margin-left: 8px;
+    }
 
     .chat-preview__stack {
       display: inline-block;
-      background: rgba(255,255,255,0.15);
-      color: #fff; font-size: 11px;
-      padding: 2px 10px; border-radius: 12px;
+      background: rgba(255, 255, 255, 0.15);
+      color: #fff;
+      font-size: 11px;
+      padding: 2px 10px;
+      border-radius: 12px;
       margin-left: auto;
       transition: opacity 0.3s ease;
     }
@@ -200,46 +350,78 @@
     .chat-preview__body {
       padding: 18px 16px;
       min-height: 250px;
-      display: flex; flex-direction: column; gap: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
       background: var(--bg-light);
     }
 
-    .cp-msg { max-width: 85%; padding: 10px 14px; font-size: 13px; line-height: 1.5; }
+    .cp-msg {
+      max-width: 85%;
+      padding: 10px 14px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
 
     .cp-msg--user {
       align-self: flex-end;
-      background: var(--primary); color: #fff;
+      background: var(--primary);
+      color: #fff;
       border-radius: 12px 4px 12px 12px;
     }
 
     .cp-msg--ai {
       align-self: flex-start;
-      background: #fff; color: var(--dark);
+      background: #fff;
+      color: var(--dark);
       border: 1px solid var(--border);
       border-radius: 4px 12px 12px 12px;
     }
 
     .cp-msg--ai code {
-      background: #f1f3f5; color: #c7254e;
-      padding: 1px 6px; border-radius: 4px;
+      background: #f1f3f5;
+      color: #c7254e;
+      padding: 1px 6px;
+      border-radius: 4px;
       font-size: 12px;
       font-family: 'Consolas', 'Courier New', monospace;
     }
 
     .cp-cursor {
-      display: inline-block; width: 2px; height: 14px;
-      background: var(--accent); vertical-align: text-bottom;
+      display: inline-block;
+      width: 2px;
+      height: 14px;
+      background: var(--accent);
+      vertical-align: text-bottom;
       animation: blink 0.8s infinite;
     }
 
-    .cp-typing { display: flex; align-items: center; gap: 4px; align-self: flex-start; padding: 12px 14px; background: #fff; border: 1px solid var(--border); border-radius: 4px 12px 12px 12px; }
+    .cp-typing {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      align-self: flex-start;
+      padding: 12px 14px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 4px 12px 12px 12px;
+    }
+
     .cp-typing span {
-      width: 7px; height: 7px; border-radius: 50%;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
       background: var(--accent);
       animation: typing-dot 1.2s infinite ease-in-out;
     }
-    .cp-typing span:nth-child(2) { animation-delay: 0.2s; }
-    .cp-typing span:nth-child(3) { animation-delay: 0.4s; }
+
+    .cp-typing span:nth-child(2) {
+      animation-delay: 0.2s;
+    }
+
+    .cp-typing span:nth-child(3) {
+      animation-delay: 0.4s;
+    }
 
     /* ─── Stacks section ─────────────────────────────────────── */
     .stacks {
@@ -250,21 +432,30 @@
     }
 
     .eyebrow {
-      font-size: 12.5px; color: var(--muted);
-      text-transform: uppercase; letter-spacing: 1px;
+      font-size: 12.5px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
       margin-bottom: 18px;
     }
 
     .stacks__grid {
-      display: flex; flex-wrap: wrap; justify-content: center;
-      gap: 10px; max-width: 720px; margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      max-width: 720px;
+      margin: 0 auto;
     }
 
     .pill {
       padding: 7px 18px;
-      background: #fff; color: var(--grey);
-      border: 1px solid #dee2e6; border-radius: 20px;
-      font-size: 13.5px; cursor: pointer;
+      background: #fff;
+      color: var(--grey);
+      border: 1px solid #dee2e6;
+      border-radius: 20px;
+      font-size: 13.5px;
+      cursor: pointer;
       transition: all 0.18s ease;
     }
 
@@ -275,18 +466,34 @@
       box-shadow: 0 4px 12px rgba(46, 109, 164, 0.15);
     }
 
-    .pill--active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .pill--active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
 
     /* ─── Sections ───────────────────────────────────────────── */
-    section { padding: 72px 48px; }
+    section {
+      padding: 72px 48px;
+    }
 
-    .section-head { text-align: center; margin-bottom: 48px; }
-    .section-head h2 { font-size: 30px; font-weight: 600; color: var(--dark); }
+    .section-head {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    .section-head h2 {
+      font-size: 30px;
+      font-weight: 600;
+      color: var(--dark);
+    }
 
     .features__grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 24px; max-width: 900px; margin: 0 auto;
+      gap: 24px;
+      max-width: 900px;
+      margin: 0 auto;
     }
 
     .feature-card {
@@ -302,37 +509,67 @@
     }
 
     .feature-card__icon {
-      width: 44px; height: 44px;
+      width: 44px;
+      height: 44px;
       background: var(--accent-light);
       border-radius: 10px;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 22px; color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      color: var(--primary);
       margin-bottom: 18px;
     }
 
-    .feature-card h3 { font-size: 16px; font-weight: 600; margin-bottom: 8px; }
-    .feature-card p { font-size: 13.5px; color: var(--grey); }
+    .feature-card h3 {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .feature-card p {
+      font-size: 13.5px;
+      color: var(--grey);
+    }
 
     /* ─── How it works ───────────────────────────────────────── */
-    .steps { padding-top: 0; }
+    .steps {
+      padding-top: 0;
+    }
 
     .steps__grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 28px; max-width: 780px; margin: 0 auto;
+      gap: 28px;
+      max-width: 780px;
+      margin: 0 auto;
       text-align: center;
     }
 
     .step__num {
-      width: 44px; height: 44px; border-radius: 50%;
-      background: var(--primary); color: #fff;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 17px; font-weight: 600;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      font-weight: 600;
       margin: 0 auto 16px;
     }
 
-    .step h3 { font-size: 15.5px; font-weight: 600; margin-bottom: 8px; }
-    .step p { font-size: 13.5px; color: var(--grey); }
+    .step h3 {
+      font-size: 15.5px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .step p {
+      font-size: 13.5px;
+      color: var(--grey);
+    }
 
     /* ─── Built with ─────────────────────────────────────────── */
     .built {
@@ -341,26 +578,45 @@
     }
 
     .built__grid {
-      display: flex; flex-wrap: wrap; justify-content: center;
-      gap: 12px; max-width: 760px; margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      max-width: 760px;
+      margin: 0 auto;
     }
 
     .tech-chip {
-      display: inline-flex; align-items: center; gap: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
       background: #fff;
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 10px 16px;
-      font-size: 13.5px; color: var(--dark);
+      font-size: 13.5px;
+      color: var(--dark);
       transition: transform 0.18s ease, box-shadow 0.18s ease;
     }
+
     .tech-chip:hover {
       transform: translateY(-2px);
       box-shadow: 0 6px 16px rgba(26, 60, 94, 0.1);
     }
-    .tech-chip i { font-size: 17px; color: var(--accent); }
-    .tech-chip strong { font-weight: 600; }
-    .tech-chip span { color: var(--muted); font-size: 12px; }
+
+    .tech-chip i {
+      font-size: 17px;
+      color: var(--accent);
+    }
+
+    .tech-chip strong {
+      font-weight: 600;
+    }
+
+    .tech-chip span {
+      color: var(--muted);
+      font-size: 12px;
+    }
 
     /* ─── CTA ────────────────────────────────────────────────── */
     .cta {
@@ -369,17 +625,34 @@
       padding: 64px 48px;
     }
 
-    .cta h2 { font-size: 30px; font-weight: 600; color: #fff; margin-bottom: 12px; }
-    .cta p { font-size: 15.5px; color: rgba(255,255,255,0.7); margin-bottom: 30px; }
+    .cta h2 {
+      font-size: 30px;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 12px;
+    }
+
+    .cta p {
+      font-size: 15.5px;
+      color: rgba(255, 255, 255, 0.7);
+      margin-bottom: 30px;
+    }
 
     .cta .btn--white {
-      background: #fff; color: var(--primary);
+      background: #fff;
+      color: var(--primary);
       padding: 13px 34px;
     }
-    .cta .btn--white:hover { box-shadow: 0 8px 24px rgba(0,0,0,0.25); }
+
+    .cta .btn--white:hover {
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    }
 
     /* ─── FAQ ────────────────────────────────────────────────── */
-    .faq__list { max-width: 680px; margin: 0 auto; }
+    .faq__list {
+      max-width: 680px;
+      margin: 0 auto;
+    }
 
     .faq-item {
       border: 1px solid var(--border);
@@ -390,41 +663,84 @@
     }
 
     .faq-item__q {
-      display: flex; align-items: center; justify-content: space-between;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       width: 100%;
       padding: 16px 20px;
-      font-size: 14.5px; font-weight: 500; color: var(--dark);
-      background: none; border: none; cursor: pointer;
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--dark);
+      background: none;
+      border: none;
+      cursor: pointer;
       text-align: left;
     }
-    .faq-item__q i { font-size: 18px; color: var(--accent); transition: transform 0.2s ease; }
-    .faq-item.open .faq-item__q i { transform: rotate(45deg); }
+
+    .faq-item__q i {
+      font-size: 18px;
+      color: var(--accent);
+      transition: transform 0.2s ease;
+    }
+
+    .faq-item.open .faq-item__q i {
+      transform: rotate(45deg);
+    }
 
     .faq-item__a {
-      max-height: 0; overflow: hidden;
+      max-height: 0;
+      overflow: hidden;
       transition: max-height 0.25s ease, padding 0.25s ease;
       padding: 0 20px;
-      font-size: 13.5px; color: var(--grey);
+      font-size: 13.5px;
+      color: var(--grey);
     }
-    .faq-item.open .faq-item__a { max-height: 200px; padding: 0 20px 16px; }
+
+    .faq-item.open .faq-item__a {
+      max-height: 200px;
+      padding: 0 20px 16px;
+    }
 
     /* ─── Footer ─────────────────────────────────────────────── */
     footer {
-      display: flex; align-items: center; justify-content: space-between;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       padding: 24px 48px;
       border-top: 1px solid var(--border);
-      flex-wrap: wrap; gap: 12px;
+      flex-wrap: wrap;
+      gap: 12px;
     }
 
-    footer p { font-size: 12.5px; color: var(--muted); }
-    footer .links { display: flex; gap: 18px; }
-    footer .links a { font-size: 13px; color: var(--grey); transition: color 0.15s; }
-    footer .links a:hover { color: var(--primary); }
+    footer p {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    footer .links {
+      display: flex;
+      gap: 18px;
+    }
+
+    footer .links a {
+      font-size: 13px;
+      color: var(--grey);
+      transition: color 0.15s;
+    }
+
+    footer .links a:hover {
+      color: var(--primary);
+    }
 
     /* ─── Mobile ─────────────────────────────────────────────── */
     @media (max-width: 860px) {
-      .navbar { padding: 12px 20px; }
-      .navbar__links a:not(.btn) { display: none; }
+      .navbar {
+        padding: 12px 20px;
+      }
+
+      .navbar__links a:not(.btn) {
+        display: none;
+      }
 
       .hero {
         grid-template-columns: 1fr;
@@ -432,20 +748,46 @@
         gap: 36px;
         text-align: center;
       }
-      .hero h1 { font-size: 32px; }
-      .hero__sub { margin-left: auto; margin-right: auto; }
-      .hero__ctas { justify-content: center; }
 
-      .stacks { padding: 24px 20px 44px; }
-      section { padding: 52px 20px; }
+      .hero h1 {
+        font-size: 32px;
+      }
 
-      .features__grid, .steps__grid { grid-template-columns: 1fr; max-width: 420px; }
+      .hero__sub {
+        margin-left: auto;
+        margin-right: auto;
+      }
 
-      .cta { padding: 52px 20px; }
-      footer { justify-content: center; text-align: center; }
+      .hero__ctas {
+        justify-content: center;
+      }
+
+      .stacks {
+        padding: 24px 20px 44px;
+      }
+
+      section {
+        padding: 52px 20px;
+      }
+
+      .features__grid,
+      .steps__grid {
+        grid-template-columns: 1fr;
+        max-width: 420px;
+      }
+
+      .cta {
+        padding: 52px 20px;
+      }
+
+      footer {
+        justify-content: center;
+        text-align: center;
+      }
     }
   </style>
 </head>
+
 <body>
 
   <!-- ─── Navbar ─────────────────────────────────────────────── -->
@@ -505,18 +847,18 @@
   <div class="stacks">
     <p class="eyebrow">Choose your stack</p>
     <div class="stacks__grid">
-      <span class="pill pill--active">Angular</span>
-      <span class="pill">React</span>
-      <span class="pill">Vue</span>
-      <span class="pill">Next.js</span>
-      <span class="pill">Node.js</span>
-      <span class="pill">.NET</span>
-      <span class="pill">Python</span>
-      <span class="pill">Flutter</span>
-      <span class="pill">Java</span>
-      <span class="pill">MongoDB</span>
-      <span class="pill">React Native</span>
-      <span class="pill">PostgreSQL</span>
+      <a class="pill" href="https://devdoubt.vercel.app/chat?stack=angular">Angular</a>
+      <a class="pill" href="https://devdoubt.vercel.app/chat?stack=react">React</a>
+      <a class="pill" href="https://devdoubt.vercel.app/chat?stack=vue">Vue</a>
+      <a class="pill" href="https://devdoubt.vercel.app/chat?stack=nextjs">Next.js</a>
+      <a class="pill" href="https://devdoubt.vercel.app/chat?stack=nodejs">Node.js</a>
+      <a class="pill" href="https://devdoubt.vercel.app/chat?stack=dotnet">.NET</a>
+      <a class="pill" href="https://devdoubt.vercel.app/chat?stack=python">Python</a>
+      <a class="pill" href="https://devdoubt.vercel.app/chat?stack=flutter">Flutter</a>
+      <a class="pill" href="https://devdoubt.vercel.app/chat?stack=java">Java</a>
+      <a class="pill" href="https://devdoubt.vercel.app/chat?stack=mongodb">MongoDB</a>
+      <a class="pill" href="https://devdoubt.vercel.app/chat?stack=react-native">React Native</a>
+      <a class="pill" href="https://devdoubt.vercel.app/chat?stack=postgresql">PostgreSQL</a>
     </div>
   </div>
 
@@ -530,12 +872,14 @@
       <div class="feature-card reveal">
         <div class="feature-card__icon"><i class="ti ti-cpu" aria-hidden="true"></i></div>
         <h3>Stack-specific AI</h3>
-        <p>Not a generic chatbot. Each stack has its own expert persona — scoped, accurate, and structured for how developers actually learn.</p>
+        <p>Not a generic chatbot. Each stack has its own expert persona — scoped, accurate, and structured for how
+          developers actually learn.</p>
       </div>
       <div class="feature-card reveal" style="transition-delay: 0.1s">
         <div class="feature-card__icon"><i class="ti ti-history" aria-hidden="true"></i></div>
         <h3>Save past doubts</h3>
-        <p>Every conversation is saved to your account. Come back anytime, review, and pick up exactly where you left off.</p>
+        <p>Every conversation is saved to your account. Come back anytime, review, and pick up exactly where you left
+          off.</p>
       </div>
       <div class="feature-card reveal" style="transition-delay: 0.2s">
         <div class="feature-card__icon"><i class="ti ti-code" aria-hidden="true"></i></div>
@@ -577,11 +921,14 @@
       <h2>Built with a modern stack</h2>
     </div>
     <div class="built__grid reveal">
-      <div class="tech-chip"><i class="ti ti-brand-angular" aria-hidden="true"></i><strong>Angular 20</strong><span>Signal Store</span></div>
+      <div class="tech-chip"><i class="ti ti-brand-angular" aria-hidden="true"></i><strong>Angular
+          20</strong><span>Signal Store</span></div>
       <div class="tech-chip"><i class="ti ti-brand-typescript" aria-hidden="true"></i><strong>TypeScript</strong></div>
-      <div class="tech-chip"><i class="ti ti-brand-nodejs" aria-hidden="true"></i><strong>Node.js</strong><span>Express</span></div>
+      <div class="tech-chip"><i class="ti ti-brand-nodejs"
+          aria-hidden="true"></i><strong>Node.js</strong><span>Express</span></div>
       <div class="tech-chip"><i class="ti ti-sparkles" aria-hidden="true"></i><strong>GPT-4o-mini</strong></div>
-      <div class="tech-chip"><i class="ti ti-database" aria-hidden="true"></i><strong>Supabase</strong><span>Auth + DB</span></div>
+      <div class="tech-chip"><i class="ti ti-database" aria-hidden="true"></i><strong>Supabase</strong><span>Auth +
+          DB</span></div>
       <div class="tech-chip"><i class="ti ti-brand-bootstrap" aria-hidden="true"></i><strong>Bootstrap 5</strong></div>
       <div class="tech-chip"><i class="ti ti-triangle" aria-hidden="true"></i><strong>Vercel</strong></div>
     </div>
@@ -608,19 +955,28 @@
     <div class="faq__list reveal">
       <div class="faq-item">
         <button class="faq-item__q">Is DevDoubt free to use?<i class="ti ti-plus" aria-hidden="true"></i></button>
-        <div class="faq-item__a">Yes. You can start for free — just create an account with your email and begin asking questions right away. No credit card required.</div>
+        <div class="faq-item__a">Yes. You can start for free — just create an account with your email and begin asking
+          questions right away. No credit card required.</div>
       </div>
       <div class="faq-item">
-        <button class="faq-item__q">Which tech stacks are supported?<i class="ti ti-plus" aria-hidden="true"></i></button>
-        <div class="faq-item__a">DevDoubt is expanding to 12 stacks including Angular, React, Vue, Next.js, Node.js, .NET, Python, Flutter, Java, MongoDB, React Native, and PostgreSQL. Angular is fully live today, with more rolling out.</div>
+        <button class="faq-item__q">Which tech stacks are supported?<i class="ti ti-plus"
+            aria-hidden="true"></i></button>
+        <div class="faq-item__a">DevDoubt is expanding to 12 stacks including Angular, React, Vue, Next.js, Node.js,
+          .NET, Python, Flutter, Java, MongoDB, React Native, and PostgreSQL. Angular is fully live today, with more
+          rolling out.</div>
       </div>
       <div class="faq-item">
-        <button class="faq-item__q">Do I need to sign up to try it?<i class="ti ti-plus" aria-hidden="true"></i></button>
-        <div class="faq-item__a">A quick free account lets DevDoubt save your past conversations so you can pick up where you left off from any device.</div>
+        <button class="faq-item__q">Do I need to sign up to try it?<i class="ti ti-plus"
+            aria-hidden="true"></i></button>
+        <div class="faq-item__a">A quick free account lets DevDoubt save your past conversations so you can pick up
+          where you left off from any device.</div>
       </div>
       <div class="faq-item">
-        <button class="faq-item__q">How is this different from ChatGPT?<i class="ti ti-plus" aria-hidden="true"></i></button>
-        <div class="faq-item__a">DevDoubt is scoped to your chosen stack with an expert persona, so answers stay focused, structured, and practical — explanation, code example, and common mistakes — instead of generic responses.</div>
+        <button class="faq-item__q">How is this different from ChatGPT?<i class="ti ti-plus"
+            aria-hidden="true"></i></button>
+        <div class="faq-item__a">DevDoubt is scoped to your chosen stack with an expert persona, so answers stay
+          focused, structured, and practical — explanation, code example, and common mistakes — instead of generic
+          responses.</div>
       </div>
     </div>
   </section>
@@ -754,4 +1110,5 @@
     });
   </script>
 </body>
+
 </html>
